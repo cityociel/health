@@ -82,8 +82,7 @@ tr{break-inside:avoid}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6mm;margin-bottom:4mm}
 .sign{width:84mm;flex:none;table-layout:fixed}
 .sign th,.sign td{width:33.33%;text-align:center}
-.sign td{height:17mm;vertical-align:bottom;color:#555;font-size:9pt}
-.sign .d{height:7mm}
+.sign td{height:20mm}
 .info{margin-bottom:3mm}
 .f td{background:#fff3d6}
 .box{border:1px solid #333;height:22mm}
@@ -407,7 +406,7 @@ $('toPrint').onclick = function () {
     $('doc').textContent = '';
     $('doc').append(el('section', '', [
       el('div', 'top', [el('div', '', [el('h2', '', '취약근로자 혈압 관리 주간 확인서'), '시티오씨엘 7단지']), el('table', 'sign', [
-        row('th', ['SSK', '보건관리자', '안전공구장']), row('td', ['(서명)', '(서명)', '(서명)']), row('td', [1, 2, 3].map(function () { return el('td', 'd', '/'); }))])]),
+        row('th', ['SSK', '보건관리자', '안전공구장']), row('td', ['', '', ''])])]),
       pairs([['업체명', co], ['측정 기간', wk.id.slice(0, 4) + '년 ' + wk.term], ['대상', W.length + '명'], ['미제출', (W.length - sent.length) + '명']]),
       el('table', '', [el('thead', '', row('th', ['번호', '성명', '공종', '측정 사진', '혈압 용지', '최고 혈압', '확인할 점'])), body]),
       el('div', 'keep', [el('h3', '', '보건관리자 의견 및 후속조치'), el('div', 'box'), foot('표지')])]));
