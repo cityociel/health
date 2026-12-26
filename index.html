@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>취약근로자 혈압 관리</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+@page{size:A4;margin:13mm}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:#eaeef1;color:#14222b;font:17px/1.5 "IBM Plex Sans KR","Malgun Gothic","Apple SD Gothic Neo","Noto Sans CJK KR",sans-serif;word-break:keep-all;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+header{background:#14222b;color:#fff;border-bottom:3px solid #c98a1b}
+header>div{max-width:760px;margin:auto;padding:13px 18px;display:flex;align-items:center;gap:14px}
+#logo{flex:none;font-weight:600;font-size:15px;letter-spacing:.04em;border-right:1px solid #48565f;padding-right:14px}
+#logo img{display:block;height:20px}
+header h1{font-size:19px;line-height:1.25;margin:0}
+header small{display:block;font-size:14px;font-weight:400;color:#b9c5cc}
+main{max-width:760px;margin:auto;padding:16px 16px 190px}
+main.p{padding-bottom:120px}
+.card{background:#fff;border:1px solid #d5dce1;border-radius:14px;padding:18px;margin-bottom:12px;box-shadow:0 1px 3px rgba(20,34,43,.09)}
+.card h2{font-size:18px;margin:0 0 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.card h2 i{flex:none;width:25px;height:25px;border-radius:7px;background:#245a7a;color:#fff;font:600 15px/25px inherit;font-style:normal;text-align:center}
+.card h2 small{font-size:15px;font-weight:400;color:#5b6a74}
+p{margin:0 0 12px}
+button{font:inherit;font-weight:500;color:inherit;cursor:pointer;min-height:54px;border:1px solid #cfd7dc;border-radius:11px;background:#fff;padding:8px 10px}
+button.on{background:#245a7a;border-color:#245a7a;color:#fff}
+button:disabled{cursor:default}
+:focus-visible,.pick:focus-within{outline:3px solid #c98a1b;outline-offset:2px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#cos button{padding:8px 4px}
+.g2b{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+#weeks button{line-height:1.3;padding:10px}
+#weeks small{display:block;font-size:14.5px;font-weight:400;opacity:.8}
+.wide{width:100%;margin-top:8px}
+.dash{border:1px dashed #b4bfc6;color:#44535d}
+.fill{background:#245a7a;border-color:#245a7a;color:#fff;font-weight:600}
+input[type=text]{width:100%;height:54px;font:inherit;padding:0 14px;border:1px solid #cfd7dc;border-radius:11px;background:#f3f5f7;color:inherit}
+label{display:block;font-size:15px;font-weight:500;margin:12px 0 5px}
+#names{display:grid;gap:8px}
+#names button{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left;padding:8px 14px;font-weight:600}
+#names small{font-weight:400;font-size:14.5px;color:#5b6a74;margin-left:7px}
+#names .on small{color:#d5e2ea}
+#names em{flex:none;font-style:normal;font-size:14.5px;font-weight:600;border-radius:20px;padding:3px 11px;background:#edf0f2;color:#4a5963}
+#names em.ok{background:#dcf1e3;color:#17653a}
+#names em.half{background:#fdeecb;color:#7a5200}
+.empty{color:#5b6a74;margin:0}
+.pick{position:relative;border:1px solid #cfd7dc;border-radius:12px;padding:14px;display:flex;align-items:center;gap:13px;min-height:74px}
+.pick span{flex:none;width:44px;height:44px;border-radius:11px;background:#edf2f5;color:#245a7a;display:grid;place-items:center}
+.pick b{display:block;font-weight:600}
+.pick small{font-size:14.5px;color:#5b6a74}
+.pick input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}
+.pick.got{border-color:#2b8a55;background:#f1faf4}
+.pick.got span{background:#2b8a55;color:#fff}
+.pick.off{opacity:.5}
+.thumbs{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:8px 0 12px}
+.thumbs img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px}
+.tip{font-size:15px;color:#5b6a74;margin:0}
+.txt{border:0;min-height:44px;color:#5b6a74;font-size:15px;text-decoration:underline;padding:4px 8px;margin-top:4px;background:none}
+#msg,#okm{border-radius:12px;padding:13px 16px;margin-bottom:12px;font-weight:500}
+#msg{background:#fbe3df;color:#8c1d13}
+#okm{background:#dcf1e3;color:#17653a}
+#sendbar{position:fixed;left:0;right:0;bottom:84px;padding:0 16px;z-index:5}
+#send{display:block;width:100%;max-width:728px;margin:auto;min-height:58px;font-size:19px;font-weight:600;background:#245a7a;border-color:#245a7a;color:#fff;box-shadow:0 4px 14px rgba(20,34,43,.25)}
+#send:disabled{background:#8fa3b0;border-color:#8fa3b0;box-shadow:none}
+nav{position:fixed;left:12px;right:12px;bottom:10px;max-width:736px;margin:auto;background:#fff;border-radius:20px;box-shadow:0 2px 14px rgba(20,34,43,.2);display:grid;grid-template-columns:1fr 1fr;padding:5px;gap:5px;z-index:6}
+nav button{border:0;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:9px;color:#5b6a74}
+nav button.on{background:#e3edf3;color:#245a7a;font-weight:600}
+#busy{position:fixed;inset:0;background:rgba(234,238,241,.95);display:grid;place-content:center;text-align:center;padding:24px;font-size:20px;font-weight:600;z-index:9}
+progress{width:250px;height:14px;margin:16px auto 0;accent-color:#245a7a}
+@media(max-width:385px){#cos button{font-size:14.5px}}
+@media(min-width:700px){#cos{grid-template-columns:repeat(4,minmax(0,1fr))}#names{grid-template-columns:1fr 1fr}#picks{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}}
+#doc{font-size:10.5pt;line-height:1.4;max-width:800px;margin:auto;padding:0 16px}
+#doc section{margin-bottom:28px}
+#doc h2{font-size:18pt;line-height:1.25;margin:0 0 2mm}
+#doc h3{font-size:11.5pt;margin:4mm 0 1.5mm}
+table{border-collapse:collapse;width:100%}
+th,td{border:1px solid #333;padding:1.1mm 1.5mm;text-align:center}
+th{background:#eef1f4}
+tr{break-inside:avoid}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:6mm;margin-bottom:4mm}
+.sign{width:92mm;flex:none}
+.sign td{height:17mm;vertical-align:bottom;color:#555;font-size:9pt}
+.sign .d{height:7mm}
+.info{margin-bottom:3mm}
+.f td{background:#fff3d6}
+.box{border:1px solid #333;height:22mm}
+.keep{break-inside:avoid}
+.g{display:grid;gap:2mm}
+.g5{grid-template-columns:repeat(5,1fr)}
+.g2{grid-template-columns:repeat(2,1fr)}
+figure{margin:0;border:1px solid #999;padding:1mm;text-align:center;font-size:9pt}
+figure img{display:block;width:100%;object-fit:contain}
+.g5 img{height:30mm}
+.day td{padding:1mm;width:45%}
+.day tr>:first-child{width:10%}
+.c{display:flex;gap:3mm;align-items:center;text-align:left;min-height:21mm}
+.c .im{flex:none;width:28mm;height:21mm;background:#eef1f4;display:flex;gap:.5mm;justify-content:center}
+.c .im img{min-width:0;flex:1;height:100%;object-fit:contain}
+.c b{font-size:13pt}
+.c small{font-size:8.5pt;color:#333}
+.pen{color:#777}
+.g2 img{height:98mm}
+.g1 img{height:92mm}
+.no{font-size:9pt;color:#444;margin:2mm 0 0;display:flex;justify-content:space-between}
+@media screen{#doc{background:#fff}#doc:empty{display:none}#doc section{padding:12mm;border-bottom:12px solid #eaeef1}main.p+#doc{margin-top:-90px;margin-bottom:110px;padding:0}}
+@media screen and (max-width:760px){#doc{display:none}}
+@media print{body{background:#fff}header,main,nav,#busy{display:none!important}#doc{display:block!important;max-width:none;padding:0;margin:0!important}#doc section{margin:0;padding:0;border:0;break-after:page}#doc section:last-child{break-after:auto}}
+</style>
+</head>
+<body>
+<header><div><div id="logo">CITYOCIEL 7단지</div><h1>취약근로자 혈압 관리<small>사진 제출 · 서류 출력</small></h1></div></header>
+<main id="main">
+  <div id="msg" role="alert" hidden></div>
+
+  <section class="card">
+    <h2><i>1</i>업체</h2>
+    <div id="cos" class="g3"></div>
+    <div id="etc" hidden>
+      <label for="etcName">업체 이름을 입력하세요</label><input type="text" id="etcName" maxlength="30" autocomplete="off">
+      <button class="wide fill" id="etcOk">확인</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2><i>2</i>측정한 주</h2>
+    <div id="weeks" class="g2b"></div>
+  </section>
+
+  <div id="up">
+    <div id="okm" role="status" hidden></div>
+    <section class="card">
+      <h2><i>3</i>근로자<small id="cnt"></small></h2>
+      <div id="names"></div>
+      <button class="wide dash" id="addBtn" hidden>+ 근로자 추가</button>
+      <div id="addBox" hidden>
+        <label for="nm">이름</label><input type="text" id="nm" maxlength="30" autocomplete="off">
+        <label for="jb">공종 (예: 철근공)</label><input type="text" id="jb" maxlength="20" autocomplete="off">
+        <button class="wide fill" id="addOk">추가하기</button>
+      </div>
+    </section>
+    <section class="card" id="c4">
+      <h2><i>4</i>사진<small id="who">여러 장 한 번에</small></h2>
+      <div id="picks"><div>
+        <div class="pick" id="b0"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b>측정 사진</b><small id="t0"></small></div><input type="file" id="f0" accept="image/*" multiple aria-label="측정 사진 고르기"></div>
+        <div class="thumbs" id="h0"></div>
+      </div><div>
+        <div class="pick" id="b1"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><div><b>혈압 용지</b><small id="t1"></small></div><input type="file" id="f1" accept="image/*" multiple aria-label="혈압 용지 사진 고르기"></div>
+        <div class="thumbs" id="h1"></div>
+      </div></div>
+      <p class="tip">혈압 용지는 겹치지 않게 펼쳐 놓고 숫자가 잘 보이게 찍어 주세요.</p>
+      <button class="txt" id="clr" hidden>고른 사진 비우기</button>
+      <button class="txt" id="hide" hidden>이 근로자를 명단에서 빼기</button>
+    </section>
+    <div id="sendbar" hidden><button id="send" disabled>올리기</button></div>
+  </div>
+
+  <section class="card" id="pr" hidden>
+    <h2><i>3</i>서류 출력</h2>
+    <p>올린 사진으로 표지와 근로자별 기록지를 만듭니다.</p>
+    <button class="wide fill" id="toPrint">서류 만들기</button>
+    <div id="v4" hidden>
+      <p id="pt" style="font-weight:600;margin-top:16px"></p>
+      <p id="pm"></p>
+      <button class="wide fill" id="print">출력하기</button>
+      <p class="tip" style="margin-top:12px">출력한 뒤 <b>SSK 칸에 서명</b>해서 보건관리자에게 내세요.</p>
+    </div>
+  </section>
+</main>
+<div id="doc"></div>
+<nav>
+  <button id="n0" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>사진 올리기</button>
+  <button id="n1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>서류 출력</button>
+</nav>
+<div id="busy"><div id="bt" role="status">잠시만 기다리세요</div><progress id="bar" hidden></progress></div>
+
+<script>
+// 구글 계정 정보를 보내지 않으므로 계정이 여러 개여도 열립니다.
+var API = 'https://script.google.com/macros/s/AKfycbzP3z-tawhKHA6dPpas4K8zlHn14SomOslDot4kZxEUQ0IrXRG7Lkkjy14nLI0-jxKZjg/exec';
+var KINDS = ['측정사진', '혈압용지'];
+var $ = function (id) { return document.getElementById(id); };
+var S = { co: '', week: null, weeks: [], cos: [], etc: [], w: null, files: [[], []] };
+
+function call(fn) {
+  var a = Array.prototype.slice.call(arguments, 1);
+  var left = fn === 'addWorker' ? 0 : 2; // 일시적인 실패는 자동으로 다시 시도합니다. 같은 사진은 서버가 걸러냅니다.
+  var go = function () {
+    return fetch(API, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', body: JSON.stringify({ fn: fn, args: a }) })
+      .then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .catch(function () {
+        if (left-- > 0) return new Promise(function (f) { setTimeout(f, 1500); }).then(go);
+        throw new Error('인터넷 연결을 확인하고 다시 누르세요.');
+      });
+  };
+  return go().then(function (r) { if (r && r.ok === false) throw new Error(r.message); return r; });
+}
+function busy(t, n, max) {
+  $('busy').hidden = !t; $('bt').textContent = t || '';
+  $('bar').hidden = !max; if (max) { $('bar').max = max; $('bar').value = n; }
+}
+function msg(t) { $('okm').hidden = true; $('msg').textContent = t || ''; $('msg').hidden = !t; if (t) scrollTo(0, 0); }
+function err(e) { busy(); msg(e.message); }
+function el(t, c, k) { var e = document.createElement(t); if (c) e.className = c; [].concat(k === undefined ? [] : k).forEach(function (x) { e.append(x); }); return e; }
+function show(v) { $('v4').hidden = v !== 'v4'; if (v !== 'v4') $('doc').textContent = ''; else $('pr').scrollIntoView(); }
+function chosen() { return S.files[0].length + S.files[1].length; }
+function stop() { if (!chosen()) return false; msg('고른 사진을 먼저 올리거나 비운 뒤에 바꾸세요.'); return true; }
+
+function start() {
+  call('getHome').then(function (r) {
+    S.cos = r.companies; S.etc = r.others; S.weeks = r.weeks; S.week = r.weeks[0];
+    var last = ''; try { last = localStorage.getItem('co') || ''; } catch (e) {}
+    heads(); names([]); paint(0); paint(1);
+    if (S.cos.concat(S.etc).indexOf(last) >= 0) return pick(last);
+    busy();
+  }).catch(err);
+}
+function heads() {
+  $('cos').textContent = '';
+  S.cos.concat(S.etc).forEach(function (c) {
+    var b = el('button', c === S.co ? 'on' : '', c); b.setAttribute('aria-pressed', c === S.co);
+    b.onclick = function () { if (c !== S.co && !stop()) pick(c); }; $('cos').append(b);
+  });
+  var e = el('button', 'dash', '기타'); e.onclick = function () { if (stop()) return; $('etc').hidden = false; $('etcName').focus(); }; $('cos').append(e);
+  $('weeks').textContent = '';
+  S.weeks.forEach(function (w) {
+    var b = el('button', w === S.week ? 'on' : '', [w.label, el('small', '', w.term)]); b.setAttribute('aria-pressed', w === S.week);
+    b.onclick = function () { if (w === S.week || stop()) return; msg(); S.week = w; S.w = null; show(); heads(); if (S.co) list(); }; $('weeks').append(b);
+  });
+}
+function pick(c) {
+  msg(); S.co = c; S.w = null; $('etc').hidden = true; show(); heads();
+  try { localStorage.setItem('co', c); } catch (e) {}
+  return list();
+}
+$('etcOk').onclick = function () {
+  var n = $('etcName').value.replace(/\s+/g, ' ').trim();
+  if (!n) { $('etcName').focus(); return; }
+  if (S.cos.concat(S.etc).indexOf(n) >= 0) { $('etcName').value = ''; return pick(n); }
+  msg(); busy('업체를 추가하는 중입니다');
+  call('addCompany', n).then(function () { S.etc.push(n); $('etcName').value = ''; return pick(n); }).catch(err);
+};
+
+function list(done) {
+  var co = S.co, wk = S.week;
+  busy('명단을 불러오는 중입니다');
+  return call('getList', co, wk.id).then(function (r) {
+    if (co !== S.co || wk !== S.week) return;
+    names(r.workers); busy();
+    if (done) { $('okm').textContent = done; $('okm').hidden = false; $('okm').scrollIntoView(); }
+  }).catch(err);
+}
+function names(W) {
+  $('names').textContent = '';
+  if (!W.length) $('names').append(el('p', 'empty', S.co ? '아직 등록한 근로자가 없습니다. 이름을 추가하세요.' : '업체를 먼저 누르세요.'));
+  S.w = S.w && W.filter(function (w) { return w.name === S.w.name; })[0] || null;
+  W.forEach(function (w) {
+    var full = w.photo && w.slip, any = w.photo || w.slip;
+    var b = el('button', w === S.w ? 'on' : '', [el('span', '', [w.name, el('small', '', w.job)]), el('em', full ? 'ok' : any ? 'half' : '', full ? '✔ 완료' : w.photo ? '용지 없음' : w.slip ? '측정 사진 없음' : '안 올림')]);
+    b.onclick = function () { if (w === S.w || stop()) return; msg(); S.w = w; names(W); $('c4').scrollIntoView({ behavior: 'smooth' }); };
+    $('names').append(b);
+  });
+  var ok = W.filter(function (w) { return w.photo && w.slip; }).length;
+  $('cnt').textContent = W.length ? W.length + '명 중 ' + ok + '명 완료' : '';
+  $('addBtn').hidden = !W.length; $('addBox').hidden = !S.co || !!W.length;
+  paint(0); paint(1);
+}
+$('addBtn').onclick = function () { $('addBox').hidden = false; $('addBtn').hidden = true; $('nm').focus(); };
+$('addOk').onclick = function () {
+  if (!$('nm').value.trim()) { $('nm').focus(); return; }
+  msg(); busy('추가하는 중입니다');
+  call('addWorker', S.co, $('nm').value, $('jb').value).then(function () { $('nm').value = $('jb').value = ''; return list(); }).catch(err);
+};
+
+function paint(i) {
+  var n = S.files[i].length, had = S.w ? (i ? S.w.slip : S.w.photo) : 0, all = chosen();
+  $('h' + i).querySelectorAll('img').forEach(function (m) { URL.revokeObjectURL(m.src); });
+  $('h' + i).textContent = '';
+  S.files[i].forEach(function (f) { var m = new Image(); m.alt = ''; m.src = URL.createObjectURL(f); $('h' + i).append(m); });
+  $('b' + i).className = 'pick' + (n ? ' got' : '') + (S.w ? '' : ' off'); $('f' + i).disabled = !S.w;
+  $('t' + i).textContent = n ? n + '장 골랐습니다' : !S.w ? '근로자를 먼저 누르세요' : had ? '이미 ' + had + '장 올림 · 더 올리려면 누르기' : '눌러서 사진 고르기';
+  $('who').textContent = S.w ? S.w.name + ' · ' + S.week.label : '여러 장 한 번에';
+  $('clr').hidden = !all; $('hide').hidden = !S.w || !!all;
+  $('sendbar').hidden = $('send').disabled = !all; $('send').textContent = all ? S.w.name + ' ' + all + '장 올리기' : '올리기';
+}
+[0, 1].forEach(function (i) {
+  $('f' + i).onchange = function () { if (!this.files.length) return; S.files[i] = Array.prototype.slice.call(this.files); this.value = ''; paint(0); paint(1); };
+});
+$('clr').onclick = function () { msg(); S.files = [[], []]; paint(0); paint(1); };
+$('hide').onclick = function () {
+  var b = this, ask = '정말 뺄까요? 한 번 더 누르세요', t = '이 근로자를 명단에서 빼기';
+  if (b.textContent !== ask) { b.textContent = ask; setTimeout(function () { b.textContent = t; }, 4000); return; }
+  b.textContent = t; msg(); busy('빼는 중입니다');
+  call('hideWorker', S.co, S.w.name).then(function () { return list(); }).catch(err);
+};
+[0, 1].forEach(function (i) {
+  $('n' + i).onclick = function () {
+    msg(); show(); $('n0').className = i ? '' : 'on'; $('n1').className = i ? 'on' : '';
+    $('up').hidden = !!i; $('pr').hidden = !i; $('main').className = i ? 'p' : ''; scrollTo(0, 0);
+  };
+});
+
+/* 사진에 기록된 촬영일시. 없으면 빈 값 */
+function takenAt(buf) {
+  try {
+    var v = new DataView(buf), p = 2;
+    if (v.getUint16(0) !== 0xFFD8) return '';
+    while (p + 4 < v.byteLength) {
+      var mk = v.getUint16(p);
+      if (mk === 0xFFE1 && v.getUint32(p + 4) === 0x45786966) {
+        var t = p + 10, le = v.getUint16(t) === 0x4949;
+        var tag = function (d, id) { for (var i = 0, n = v.getUint16(d, le); i < n; i++) { var e = d + 2 + i * 12; if (v.getUint16(e, le) === id) return v.getUint32(e + 8, le); } return 0; };
+        var ex = tag(t + v.getUint32(t + 4, le), 0x8769), at = ex && tag(t + ex, 0x9003), s = '';
+        if (!at) return '';
+        for (var k = 0; k < 19; k++) s += String.fromCharCode(v.getUint8(t + at + k));
+        var m = /^(\d{4}):(\d\d):(\d\d) (\d\d:\d\d:\d\d)$/.exec(s);
+        return m && m[1] !== '0000' ? m[1] + '-' + m[2] + '-' + m[3] + ' ' + m[4] : '';
+      }
+      if ((mk & 0xFF00) !== 0xFF00 || mk === 0xFFDA) return '';
+      p += 2 + v.getUint16(p + 2);
+    }
+  } catch (e) {}
+  return '';
+}
+function shrink(file, max) {
+  return new Promise(function (ok, no) {
+    var u = URL.createObjectURL(file), m = new Image();
+    m.onerror = function () { URL.revokeObjectURL(u); no(new Error('열 수 없는 사진입니다.')); };
+    m.onload = function () {
+      var k = Math.min(1, max / Math.max(m.naturalWidth, m.naturalHeight)), c = document.createElement('canvas');
+      c.width = Math.round(m.naturalWidth * k); c.height = Math.round(m.naturalHeight * k);
+      c.getContext('2d').drawImage(m, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
+      var d = c.toDataURL('image/jpeg', 0.85); c.width = c.height = 0;
+      d.length < 100 ? no(new Error('열 수 없는 사진입니다.')) : ok(d.slice(d.indexOf(',') + 1));
+    };
+    m.src = u;
+  });
+}
+function pool(jobs, n, run) {
+  var i = 0, next = function () { return i < jobs.length ? run(jobs[i++]).then(next) : Promise.resolve(); }, a = [];
+  while (n--) a.push(next());
+  return Promise.all(a);
+}
+$('send').onclick = function () {
+  msg();
+  var w = S.w, jobs = [], done = 0, bad = [];
+  [0, 1].forEach(function (k) { S.files[k].forEach(function (f) { jobs.push({ f: f, k: k }); }); });
+  var t = '사진을 올리는 중입니다. 화면을 끄지 마세요';
+  busy(t, 0, jobs.length);
+  pool(jobs, 3, function (j) {
+    return j.f.arrayBuffer().then(function (buf) {
+      return shrink(j.f, j.k ? 2200 : 900).then(function (d) {
+        return call('upload', { company: S.co, name: w.name, week: S.week.id, kind: KINDS[j.k], takenAt: takenAt(buf), data: d });
+      });
+    }).catch(function (e) { bad.push([j, e.message]); }).then(function () { busy(t, ++done, jobs.length); });
+  }).then(function () {
+    S.files = [[], []];
+    if (!bad.length) { S.w = null; return list(w.name + ' ' + jobs.length + '장을 올렸습니다. 다음 이름을 누르세요.'); }
+    busy(); bad.forEach(function (b) { S.files[b[0].k].push(b[0].f); });
+    paint(0); paint(1); $('send').textContent = '못 올린 ' + bad.length + '장 다시 올리기';
+    msg(bad.length + '장을 못 올렸습니다. ' + bad[0][1]);
+  });
+};
+window.onbeforeunload = function () { if (!$('busy').hidden && !$('bar').hidden) return ''; };
+
+/* ---------- 출력 ---------- */
+function row(t, a, c) { return el('tr', c, a.map(function (x) { return x instanceof Node ? x : el(t, '', String(x)); })); }
+function pairs(a) { var r = el('tr'); a.forEach(function (p) { r.append(el('th', '', p[0]), el('td', '', p[1])); }); return el('table', 'info', r); }
+function cap(t) {
+  if (!t) return '촬영일시 없음';
+  var a = t.slice(0, 10).split('-').map(Number), h = Number(t.slice(11, 13));
+  return a[1] + '/' + a[2] + ' (' + '일월화수목금토'[new Date(a[0], a[1] - 1, a[2]).getDay()] + ') ' + (h < 12 ? '오전 ' : '오후 ') + t.slice(11);
+}
+function ymd(id, i) { var a = id.split('-').map(Number), d = new Date(Date.UTC(a[0], a[1] - 1, a[2] + i)); return d.toISOString().slice(0, 10); }
+function inWeek(t, id) { return !!t && t.slice(0, 10) >= id && t.slice(0, 10) <= ymd(id, 6); }
+/* 날짜별 오전·오후 표. 사진은 촬영일시, 혈압은 용지에 찍힌 일시로 칸을 정합니다. */
+function days(w, id, img) {
+  var rows = [];
+  for (var i = 0; i < 7; i++) {
+    var d = ymd(id, i), P = w.photo.filter(function (f) { return f.taken.slice(0, 10) === d; }), R = w.read.filter(function (x) { return x.day === d; });
+    if (i > 4 && !P.length && !R.length) continue;
+    var cell = function (am) {
+      var side = function (t) { return (Number(t.slice(0, 2)) < 12) === am; };
+      var p = P.filter(function (f) { return side(f.taken.slice(11)); }), r = R.filter(function (x) { return side(x.time); });
+      var v = r.length ? r.map(function (x) { return el('div', '', [el('b', '', x.high + '/' + x.low), el('br'), '맥박 ' + (x.pulse || '-'), el('br'), el('small', '', '용지 일시 ' + x.time)]); })
+        : el('div', 'pen', p.length ? ['혈압       /', el('br'), '맥박'] : '기록 없음');
+      return el('td', '', el('div', 'c', [el('div', 'im', p.map(img)), el('div', '', v)]));
+    };
+    rows.push(el('tr', '', [el('th', '', [Number(d.slice(5, 7)) + '/' + Number(d.slice(8)), el('br'), '(' + '월화수목금토일'[i] + ')']), cell(true), cell(false)]));
+  }
+  return el('table', 'day', [row('th', ['날짜', '오전', '오후'])].concat(rows));
+}
+$('toPrint').onclick = function () {
+  if (!S.co) return msg('업체를 먼저 누르세요.');
+  msg(); show(); busy('서류를 만드는 중입니다');
+  var co = S.co, wk = S.week;
+  call('getPrint', co, wk.id).then(function (r) {
+    var W = r.workers, sent = W.filter(function (w) { return w.photo.length || w.slip.length; }), slots = [];
+    var foot = function (t) { return el('p', 'no', [el('span', '', co + '-' + wk.id.replace(/-/g, '') + ' · 출력 ' + r.printed), el('span', '', t)]); };
+    var miss = [];
+    var body = el('tbody', '', W.map(function (w, i) {
+      var n = !w.photo.length && !w.slip.length ? ['미제출'] : [].concat(w.photo.length ? [] : '측정 사진 없음', w.slip.length ? [] : '혈압 용지 없음', w.notes);
+      if (!w.photo.length || !w.slip.length) miss.push(w.name);
+      var top = w.read.slice().sort(function (a, b) { return b.high - a.high || b.low - a.low; })[0];
+      return row('td', [i + 1, w.name, w.job, w.photo.length + '장', w.slip.length + '장', top ? top.high + '/' + top.low : '', n.join(', ')], n.length ? 'f' : '');
+    }));
+    $('doc').textContent = '';
+    $('doc').append(el('section', '', [
+      el('div', 'top', [el('div', '', [el('h2', '', '취약근로자 혈압 관리 주간 확인서'), '시티오씨엘 7단지']), el('table', 'sign', [
+        row('th', ['SSK', '보건관리자', '안전공구장']), row('td', ['(서명)', '(서명)', '(서명)']), row('td', [1, 2, 3].map(function () { return el('td', 'd', '/'); }))])]),
+      pairs([['업체명', co], ['측정 기간', wk.id.slice(0, 4) + '년 ' + wk.term], ['대상', W.length + '명'], ['미제출', (W.length - sent.length) + '명']]),
+      el('table', '', [el('thead', '', row('th', ['번호', '성명', '공종', '측정 사진', '혈압 용지', '최고 혈압', '확인할 점'])), body]),
+      el('div', 'keep', [el('h3', '', '보건관리자 의견 및 후속조치'), el('div', 'box'), foot('표지')])]));
+    var fig = function (f) { var m = new Image(); m.alt = ''; slots.push([f.id, m]); return el('figure', '', [m, cap(f.taken)]); };
+    var figS = function (f) { var m = new Image(); m.alt = ''; slots.push([f.id, m]); return el('figure', '', m); };
+    sent.forEach(function (w, i) {
+      var s = el('section', '', [el('h2', '', '근로자별 혈압 기록지'), pairs([['성명', w.name], ['업체명', co], ['공종', w.job]])]);
+      s.append(days(w, wk.id, function (f) { var m = new Image(); m.alt = ''; slots.push([f.id, m]); return m; }));
+      var no = w.photo.filter(function (f) { return !inWeek(f.taken, wk.id); });
+      if (no.length) s.append(el('h3', '', '날짜 칸에 넣지 못한 사진'), el('div', 'g g5', no.map(fig)));
+      s.append(el('h3', '', '혈압 용지'), w.slip.length ? el('div', w.slip.length > 1 ? 'g g2' : 'g g1', w.slip.map(figS)) : '제출하지 않음');
+      s.append(foot('붙임 ' + (i + 1) + '/' + sent.length)); $('doc').append(s);
+    });
+    var packs = [], done = 0;
+    for (var i = 0; i < slots.length; i += 4) packs.push(slots.slice(i, i + 4));
+    return pool(packs, 5, function (pk) {
+      return call('getPhotos', co, wk.id, pk.map(function (x) { return x[0]; })).then(function (d) {
+        return Promise.all(d.map(function (b, k) {
+          return new Promise(function (ok, no) {
+            pk[k][1].onload = ok; pk[k][1].onerror = function () { no(new Error('사진을 불러오지 못했습니다. 다시 누르세요.')); };
+            pk[k][1].src = 'data:image/jpeg;base64,' + b;
+          });
+        }));
+      }).then(function () { busy('서류를 만드는 중입니다', done += pk.length, slots.length); });
+    }).then(function () {
+      $('pt').textContent = '출력 준비가 끝났습니다';
+      $('pm').textContent = miss.length ? '빠진 근로자 ' + miss.length + '명: ' + miss.join(', ') : '빠진 근로자가 없습니다.';
+      busy(); show('v4');
+    });
+  }).catch(function (e) { $('doc').textContent = ''; err(e); });
+};
+$('print').onclick = function () { window.print(); };
+start();
+</script>
+</body>
+</html>
