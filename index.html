@@ -80,7 +80,8 @@ th,td{border:1px solid #333;padding:1.1mm 1.5mm;text-align:center}
 th{background:#eef1f4}
 tr{break-inside:avoid}
 .top{display:flex;justify-content:space-between;align-items:flex-start;gap:6mm;margin-bottom:4mm}
-.sign{width:92mm;flex:none}
+.sign{width:84mm;flex:none;table-layout:fixed}
+.sign th,.sign td{width:33.33%;text-align:center}
 .sign td{height:17mm;vertical-align:bottom;color:#555;font-size:9pt}
 .sign .d{height:7mm}
 .info{margin-bottom:3mm}
@@ -110,7 +111,7 @@ figure img{display:block;width:100%;object-fit:contain}
 </style>
 </head>
 <body>
-<header><div><div id="logo">CITYOCIEL 7단지</div><h1>취약근로자 혈압 관리<small>사진 제출 · 서류 출력</small></h1></div></header>
+<header><div><div id="logo"><img src="data:image/png;base64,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" alt="시티오씨엘 7단지" width="134" height="20"></div><h1>취약근로자 혈압 관리</h1></div></header>
 <main id="main">
   <div id="msg" role="alert" hidden></div>
 
@@ -118,8 +119,8 @@ figure img{display:block;width:100%;object-fit:contain}
     <h2><i>1</i>업체</h2>
     <div id="cos" class="g3"></div>
     <div id="etc" hidden>
-      <label for="etcName">업체 이름을 입력하세요</label><input type="text" id="etcName" maxlength="30" autocomplete="off">
-      <button class="wide fill" id="etcOk">확인</button>
+      <label for="etcName">업체명</label><input type="text" id="etcName" maxlength="30" autocomplete="off">
+      <button class="wide fill" id="etcOk">추가</button>
     </div>
   </section>
 
@@ -136,12 +137,12 @@ figure img{display:block;width:100%;object-fit:contain}
       <button class="wide dash" id="addBtn" hidden>+ 근로자 추가</button>
       <div id="addBox" hidden>
         <label for="nm">이름</label><input type="text" id="nm" maxlength="30" autocomplete="off">
-        <label for="jb">공종 (예: 철근공)</label><input type="text" id="jb" maxlength="20" autocomplete="off">
-        <button class="wide fill" id="addOk">추가하기</button>
+        <label for="jb">공종</label><input type="text" id="jb" maxlength="20" autocomplete="off">
+        <button class="wide fill" id="addOk">추가</button>
       </div>
     </section>
     <section class="card" id="c4">
-      <h2><i>4</i>사진<small id="who">여러 장 한 번에</small></h2>
+      <h2><i>4</i>사진<small id="who"></small></h2>
       <div id="picks"><div>
         <div class="pick" id="b0"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg></span><div><b>측정 사진</b><small id="t0"></small></div><input type="file" id="f0" accept="image/*" multiple aria-label="측정 사진 고르기"></div>
         <div class="thumbs" id="h0"></div>
@@ -149,22 +150,21 @@ figure img{display:block;width:100%;object-fit:contain}
         <div class="pick" id="b1"><span><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></span><div><b>혈압 용지</b><small id="t1"></small></div><input type="file" id="f1" accept="image/*" multiple aria-label="혈압 용지 사진 고르기"></div>
         <div class="thumbs" id="h1"></div>
       </div></div>
-      <p class="tip">혈압 용지는 겹치지 않게 펼쳐 놓고 숫자가 잘 보이게 찍어 주세요.</p>
-      <button class="txt" id="clr" hidden>고른 사진 비우기</button>
-      <button class="txt" id="hide" hidden>이 근로자를 명단에서 빼기</button>
+      <p class="tip">용지는 겹치지 않게 촬영</p>
+      <button class="txt" id="clr" hidden>선택 취소</button>
+      <button class="txt" id="hide" hidden>명단에서 제외</button>
     </section>
     <div id="sendbar" hidden><button id="send" disabled>올리기</button></div>
   </div>
 
   <section class="card" id="pr" hidden>
     <h2><i>3</i>서류 출력</h2>
-    <p>올린 사진으로 표지와 근로자별 기록지를 만듭니다.</p>
-    <button class="wide fill" id="toPrint">서류 만들기</button>
+    <button class="wide fill" id="toPrint">서류 불러오기</button>
     <div id="v4" hidden>
       <p id="pt" style="font-weight:600;margin-top:16px"></p>
       <p id="pm"></p>
-      <button class="wide fill" id="print">출력하기</button>
-      <p class="tip" style="margin-top:12px">출력한 뒤 <b>SSK 칸에 서명</b>해서 보건관리자에게 내세요.</p>
+      <button class="wide fill" id="print">출력</button>
+      <p class="tip" style="margin-top:12px">SSK 서명 후 보건관리자에게 제출</p>
     </div>
   </section>
 </main>
@@ -173,7 +173,7 @@ figure img{display:block;width:100%;object-fit:contain}
   <button id="n0" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>사진 올리기</button>
   <button id="n1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>서류 출력</button>
 </nav>
-<div id="busy"><div id="bt" role="status">잠시만 기다리세요</div><progress id="bar" hidden></progress></div>
+<div id="busy"><div id="bt" role="status">불러오는 중</div><progress id="bar" hidden></progress></div>
 
 <script>
 // 구글 계정 정보를 보내지 않으므로 계정이 여러 개여도 열립니다.
@@ -190,7 +190,7 @@ function call(fn) {
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
       .catch(function () {
         if (left-- > 0) return new Promise(function (f) { setTimeout(f, 1500); }).then(go);
-        throw new Error('인터넷 연결을 확인하고 다시 누르세요.');
+        throw new Error('인터넷 연결 확인 후 다시 시도');
       });
   };
   return go().then(function (r) { if (r && r.ok === false) throw new Error(r.message); return r; });
@@ -204,7 +204,7 @@ function err(e) { busy(); msg(e.message); }
 function el(t, c, k) { var e = document.createElement(t); if (c) e.className = c; [].concat(k === undefined ? [] : k).forEach(function (x) { e.append(x); }); return e; }
 function show(v) { $('v4').hidden = v !== 'v4'; if (v !== 'v4') $('doc').textContent = ''; else $('pr').scrollIntoView(); }
 function chosen() { return S.files[0].length + S.files[1].length; }
-function stop() { if (!chosen()) return false; msg('고른 사진을 먼저 올리거나 비운 뒤에 바꾸세요.'); return true; }
+function stop() { if (!chosen()) return false; msg('선택한 사진을 먼저 올리거나 취소하세요'); return true; }
 
 function start() {
   call('getHome').then(function (r) {
@@ -237,13 +237,13 @@ $('etcOk').onclick = function () {
   var n = $('etcName').value.replace(/\s+/g, ' ').trim();
   if (!n) { $('etcName').focus(); return; }
   if (S.cos.concat(S.etc).indexOf(n) >= 0) { $('etcName').value = ''; return pick(n); }
-  msg(); busy('업체를 추가하는 중입니다');
+  msg(); busy('추가 중');
   call('addCompany', n).then(function () { S.etc.push(n); $('etcName').value = ''; return pick(n); }).catch(err);
 };
 
 function list(done) {
   var co = S.co, wk = S.week;
-  busy('명단을 불러오는 중입니다');
+  busy('불러오는 중');
   return call('getList', co, wk.id).then(function (r) {
     if (co !== S.co || wk !== S.week) return;
     names(r.workers); busy();
@@ -252,23 +252,23 @@ function list(done) {
 }
 function names(W) {
   $('names').textContent = '';
-  if (!W.length) $('names').append(el('p', 'empty', S.co ? '아직 등록한 근로자가 없습니다. 이름을 추가하세요.' : '업체를 먼저 누르세요.'));
+  if (!W.length) $('names').append(el('p', 'empty', S.co ? '등록된 근로자 없음' : '업체 선택'));
   S.w = S.w && W.filter(function (w) { return w.name === S.w.name; })[0] || null;
   W.forEach(function (w) {
     var full = w.photo && w.slip, any = w.photo || w.slip;
-    var b = el('button', w === S.w ? 'on' : '', [el('span', '', [w.name, el('small', '', w.job)]), el('em', full ? 'ok' : any ? 'half' : '', full ? '✔ 완료' : w.photo ? '용지 없음' : w.slip ? '측정 사진 없음' : '안 올림')]);
+    var b = el('button', w === S.w ? 'on' : '', [el('span', '', [w.name, el('small', '', w.job)]), el('em', full ? 'ok' : any ? 'half' : '', full ? '✔ 완료' : w.photo ? '용지 없음' : w.slip ? '사진 없음' : '미제출')]);
     b.onclick = function () { if (w === S.w || stop()) return; msg(); S.w = w; names(W); $('c4').scrollIntoView({ behavior: 'smooth' }); };
     $('names').append(b);
   });
   var ok = W.filter(function (w) { return w.photo && w.slip; }).length;
-  $('cnt').textContent = W.length ? W.length + '명 중 ' + ok + '명 완료' : '';
+  $('cnt').textContent = W.length ? ok + '/' + W.length + '명 완료' : '';
   $('addBtn').hidden = !W.length; $('addBox').hidden = !S.co || !!W.length;
   paint(0); paint(1);
 }
 $('addBtn').onclick = function () { $('addBox').hidden = false; $('addBtn').hidden = true; $('nm').focus(); };
 $('addOk').onclick = function () {
   if (!$('nm').value.trim()) { $('nm').focus(); return; }
-  msg(); busy('추가하는 중입니다');
+  msg(); busy('추가 중');
   call('addWorker', S.co, $('nm').value, $('jb').value).then(function () { $('nm').value = $('jb').value = ''; return list(); }).catch(err);
 };
 
@@ -278,8 +278,8 @@ function paint(i) {
   $('h' + i).textContent = '';
   S.files[i].forEach(function (f) { var m = new Image(); m.alt = ''; m.src = URL.createObjectURL(f); $('h' + i).append(m); });
   $('b' + i).className = 'pick' + (n ? ' got' : '') + (S.w ? '' : ' off'); $('f' + i).disabled = !S.w;
-  $('t' + i).textContent = n ? n + '장 골랐습니다' : !S.w ? '근로자를 먼저 누르세요' : had ? '이미 ' + had + '장 올림 · 더 올리려면 누르기' : '눌러서 사진 고르기';
-  $('who').textContent = S.w ? S.w.name + ' · ' + S.week.label : '여러 장 한 번에';
+  $('t' + i).textContent = n ? n + '장 선택' : !S.w ? '근로자 선택 후 가능' : had ? had + '장 제출됨' : '사진 선택';
+  $('who').textContent = S.w ? S.w.name + ' · ' + S.week.label : '';
   $('clr').hidden = !all; $('hide').hidden = !S.w || !!all;
   $('sendbar').hidden = $('send').disabled = !all; $('send').textContent = all ? S.w.name + ' ' + all + '장 올리기' : '올리기';
 }
@@ -288,9 +288,9 @@ function paint(i) {
 });
 $('clr').onclick = function () { msg(); S.files = [[], []]; paint(0); paint(1); };
 $('hide').onclick = function () {
-  var b = this, ask = '정말 뺄까요? 한 번 더 누르세요', t = '이 근로자를 명단에서 빼기';
+  var b = this, ask = '한 번 더 누르면 제외', t = '명단에서 제외';
   if (b.textContent !== ask) { b.textContent = ask; setTimeout(function () { b.textContent = t; }, 4000); return; }
-  b.textContent = t; msg(); busy('빼는 중입니다');
+  b.textContent = t; msg(); busy('처리 중');
   call('hideWorker', S.co, S.w.name).then(function () { return list(); }).catch(err);
 };
 [0, 1].forEach(function (i) {
@@ -325,13 +325,13 @@ function takenAt(buf) {
 function shrink(file, max) {
   return new Promise(function (ok, no) {
     var u = URL.createObjectURL(file), m = new Image();
-    m.onerror = function () { URL.revokeObjectURL(u); no(new Error('열 수 없는 사진입니다.')); };
+    m.onerror = function () { URL.revokeObjectURL(u); no(new Error('열 수 없는 사진')); };
     m.onload = function () {
       var k = Math.min(1, max / Math.max(m.naturalWidth, m.naturalHeight)), c = document.createElement('canvas');
       c.width = Math.round(m.naturalWidth * k); c.height = Math.round(m.naturalHeight * k);
       c.getContext('2d').drawImage(m, 0, 0, c.width, c.height); URL.revokeObjectURL(u);
       var d = c.toDataURL('image/jpeg', 0.85); c.width = c.height = 0;
-      d.length < 100 ? no(new Error('열 수 없는 사진입니다.')) : ok(d.slice(d.indexOf(',') + 1));
+      d.length < 100 ? no(new Error('열 수 없는 사진')) : ok(d.slice(d.indexOf(',') + 1));
     };
     m.src = u;
   });
@@ -345,7 +345,7 @@ $('send').onclick = function () {
   msg();
   var w = S.w, jobs = [], done = 0, bad = [];
   [0, 1].forEach(function (k) { S.files[k].forEach(function (f) { jobs.push({ f: f, k: k }); }); });
-  var t = '사진을 올리는 중입니다. 화면을 끄지 마세요';
+  var t = '올리는 중 · 화면을 끄지 마세요';
   busy(t, 0, jobs.length);
   pool(jobs, 3, function (j) {
     return j.f.arrayBuffer().then(function (buf) {
@@ -355,10 +355,10 @@ $('send').onclick = function () {
     }).catch(function (e) { bad.push([j, e.message]); }).then(function () { busy(t, ++done, jobs.length); });
   }).then(function () {
     S.files = [[], []];
-    if (!bad.length) { S.w = null; return list(w.name + ' ' + jobs.length + '장을 올렸습니다. 다음 이름을 누르세요.'); }
+    if (!bad.length) { S.w = null; return list(w.name + ' ' + jobs.length + '장 제출 완료'); }
     busy(); bad.forEach(function (b) { S.files[b[0].k].push(b[0].f); });
-    paint(0); paint(1); $('send').textContent = '못 올린 ' + bad.length + '장 다시 올리기';
-    msg(bad.length + '장을 못 올렸습니다. ' + bad[0][1]);
+    paint(0); paint(1); $('send').textContent = bad.length + '장 다시 올리기';
+    msg(bad.length + '장 실패 · ' + bad[0][1]);
   });
 };
 window.onbeforeunload = function () { if (!$('busy').hidden && !$('bar').hidden) return ''; };
@@ -391,8 +391,8 @@ function days(w, id, img) {
   return el('table', 'day', [row('th', ['날짜', '오전', '오후'])].concat(rows));
 }
 $('toPrint').onclick = function () {
-  if (!S.co) return msg('업체를 먼저 누르세요.');
-  msg(); show(); busy('서류를 만드는 중입니다');
+  if (!S.co) return msg('업체를 선택하세요');
+  msg(); show(); busy('불러오는 중');
   var co = S.co, wk = S.week;
   call('getPrint', co, wk.id).then(function (r) {
     var W = r.workers, sent = W.filter(function (w) { return w.photo.length || w.slip.length; }), slots = [];
@@ -417,8 +417,8 @@ $('toPrint').onclick = function () {
       var s = el('section', '', [el('h2', '', '근로자별 혈압 기록지'), pairs([['성명', w.name], ['업체명', co], ['공종', w.job]])]);
       s.append(days(w, wk.id, function (f) { var m = new Image(); m.alt = ''; slots.push([f.id, m]); return m; }));
       var no = w.photo.filter(function (f) { return !inWeek(f.taken, wk.id); });
-      if (no.length) s.append(el('h3', '', '날짜 칸에 넣지 못한 사진'), el('div', 'g g5', no.map(fig)));
-      s.append(el('h3', '', '혈압 용지'), w.slip.length ? el('div', w.slip.length > 1 ? 'g g2' : 'g g1', w.slip.map(figS)) : '제출하지 않음');
+      if (no.length) s.append(el('h3', '', '촬영일시 미확인 사진'), el('div', 'g g5', no.map(fig)));
+      s.append(el('h3', '', '혈압 용지'), w.slip.length ? el('div', w.slip.length > 1 ? 'g g2' : 'g g1', w.slip.map(figS)) : '미제출');
       s.append(foot('붙임 ' + (i + 1) + '/' + sent.length)); $('doc').append(s);
     });
     var packs = [], done = 0;
@@ -427,14 +427,14 @@ $('toPrint').onclick = function () {
       return call('getPhotos', co, wk.id, pk.map(function (x) { return x[0]; })).then(function (d) {
         return Promise.all(d.map(function (b, k) {
           return new Promise(function (ok, no) {
-            pk[k][1].onload = ok; pk[k][1].onerror = function () { no(new Error('사진을 불러오지 못했습니다. 다시 누르세요.')); };
+            pk[k][1].onload = ok; pk[k][1].onerror = function () { no(new Error('사진 불러오기 실패 · 다시 시도')); };
             pk[k][1].src = 'data:image/jpeg;base64,' + b;
           });
         }));
-      }).then(function () { busy('서류를 만드는 중입니다', done += pk.length, slots.length); });
+      }).then(function () { busy('불러오는 중', done += pk.length, slots.length); });
     }).then(function () {
-      $('pt').textContent = '출력 준비가 끝났습니다';
-      $('pm').textContent = miss.length ? '빠진 근로자 ' + miss.length + '명: ' + miss.join(', ') : '빠진 근로자가 없습니다.';
+      $('pt').textContent = '출력 준비 완료';
+      $('pm').textContent = miss.length ? '미제출 ' + miss.length + '명: ' + miss.join(', ') : '전원 제출';
       busy(); show('v4');
     });
   }).catch(function (e) { $('doc').textContent = ''; err(e); });
