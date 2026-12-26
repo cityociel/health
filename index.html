@@ -67,6 +67,14 @@ label{display:block;font-size:15px;font-weight:500;margin:12px 0 5px}
 nav{position:fixed;left:12px;right:12px;bottom:10px;max-width:736px;margin:auto;background:#fff;border-radius:20px;box-shadow:0 2px 14px rgba(20,34,43,.2);display:grid;grid-template-columns:1fr 1fr;padding:5px;gap:5px;z-index:6}
 nav button{border:0;border-radius:15px;display:flex;align-items:center;justify-content:center;gap:9px;color:#5b6a74}
 nav button.on{background:#e3edf3;color:#245a7a;font-weight:600}
+.ld{grid-column:1/-1;display:flex;align-items:center;gap:9px;margin:0;min-height:44px;color:#5b6a74;font-weight:400}
+#ref{font-size:14.5px;min-height:0;gap:6px;margin-left:auto}
+.ld i,.w::before,#busy::before{content:"";flex:none;display:inline-block;width:20px;height:20px;border:3px solid #cfdbe2;border-top-color:#245a7a;border-radius:50%;animation:sp .8s linear infinite}
+#ref i{width:14px;height:14px;border-width:2px}
+.card h2 .ld i{background:none}
+.w::before{width:16px;height:16px;margin-right:8px;vertical-align:-2px;border-color:#9dabb4;border-top-color:currentColor}
+#busy::before{width:38px;height:38px;border-width:4px;margin:0 auto 14px}
+@keyframes sp{to{transform:rotate(360deg)}}
 #busy{position:fixed;inset:0;background:rgba(234,238,241,.95);display:grid;place-content:center;text-align:center;padding:24px;font-size:20px;font-weight:600;z-index:9}
 progress{width:250px;height:14px;margin:16px auto 0;accent-color:#245a7a}
 @media(max-width:385px){#cos button{font-size:14.5px}}
@@ -74,7 +82,7 @@ progress{width:250px;height:14px;margin:16px auto 0;accent-color:#245a7a}
 #doc{font-size:10.5pt;line-height:1.4;max-width:800px;margin:auto;padding:0 16px}
 #doc section{margin-bottom:28px}
 #doc h2{font-size:18pt;line-height:1.25;margin:0 0 2mm}
-#doc h3{font-size:11.5pt;margin:4mm 0 1.5mm}
+#doc h3{font-size:11.5pt;margin:4mm 0 1.5mm;break-after:avoid}
 table{border-collapse:collapse;width:100%}
 th,td{border:1px solid #333;padding:1.1mm 1.5mm;text-align:center}
 th{background:#eef1f4}
@@ -95,14 +103,14 @@ figure img{display:block;width:100%;object-fit:contain}
 .g5 img{height:30mm}
 .day td{padding:1mm;width:45%}
 .day tr>:first-child{width:10%}
-.c{display:flex;gap:3mm;align-items:center;text-align:left;min-height:21mm}
-.c .im{flex:none;width:28mm;height:21mm;background:#eef1f4;display:flex;gap:.5mm;justify-content:center}
+.c{display:flex;gap:3mm;align-items:center;text-align:left;min-height:18mm}
+.c .im{flex:none;width:25mm;height:18mm;background:#eef1f4;display:flex;gap:.5mm;justify-content:center}
 .c .im img{min-width:0;flex:1;height:100%;object-fit:contain}
 .c b{font-size:13pt}
 .c small{font-size:8.5pt;color:#333}
 .pen{color:#777}
-.g2 img{height:98mm}
-.g1 img{height:92mm}
+.g2 img{height:86mm}
+.g1 img{height:86mm}
 .no{font-size:9pt;color:#444;margin:2mm 0 0;display:flex;justify-content:space-between}
 @media screen{#doc{background:#fff}#doc:empty{display:none}#doc section{padding:12mm;border-bottom:12px solid #eaeef1}main.p+#doc{margin-top:-90px;margin-bottom:110px;padding:0}}
 @media screen and (max-width:760px){#doc{display:none}}
@@ -116,7 +124,7 @@ figure img{display:block;width:100%;object-fit:contain}
 
   <section class="card">
     <h2><i>1</i>업체</h2>
-    <div id="cos" class="g3"></div>
+    <div id="cos" class="g3"><p class="ld"><i></i>불러오는 중</p></div>
     <div id="etc" hidden>
       <label for="etcName">업체명</label><input type="text" id="etcName" maxlength="30" autocomplete="off">
       <button class="wide fill" id="etcOk">추가</button>
@@ -131,7 +139,7 @@ figure img{display:block;width:100%;object-fit:contain}
   <div id="up">
     <div id="okm" role="status" hidden></div>
     <section class="card">
-      <h2><i>3</i>근로자<small id="cnt"></small></h2>
+      <h2><i>3</i>근로자<small id="cnt"></small><span class="ld" id="ref" hidden><i></i>갱신 중</span></h2>
       <div id="names"></div>
       <button class="wide dash" id="addBtn" hidden>+ 근로자 추가</button>
       <div id="addBox" hidden>
@@ -172,18 +180,18 @@ figure img{display:block;width:100%;object-fit:contain}
   <button id="n0" class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>사진 올리기</button>
   <button id="n1"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M7 9V3h10v6M7 17H4V9h16v8h-3M7 14h10v7H7z"/></svg>서류 출력</button>
 </nav>
-<div id="busy"><div id="bt" role="status">불러오는 중</div><progress id="bar" hidden></progress></div>
+<div id="busy" hidden><div id="bt" role="status">불러오는 중</div><progress id="bar" hidden></progress></div>
 
 <script>
 // 구글 계정 정보를 보내지 않으므로 계정이 여러 개여도 열립니다.
 var API = 'https://script.google.com/macros/s/AKfycbzP3z-tawhKHA6dPpas4K8zlHn14SomOslDot4kZxEUQ0IrXRG7Lkkjy14nLI0-jxKZjg/exec';
 var KINDS = ['측정사진', '혈압용지'];
 var $ = function (id) { return document.getElementById(id); };
-var S = { co: '', week: null, weeks: [], cos: [], etc: [], w: null, files: [[], []] };
+var S = { co: '', week: null, weeks: [], cos: [], etc: [], w: null, files: [[], []], L: {}, no: 0 };
 
 function call(fn) {
   var a = Array.prototype.slice.call(arguments, 1);
-  var left = fn === 'addWorker' ? 0 : 2; // 일시적인 실패는 자동으로 다시 시도합니다. 같은 사진은 서버가 걸러냅니다.
+  var left = 2; // 일시적인 실패는 자동으로 다시 시도합니다. 같은 사진은 서버가 걸러냅니다.
   var go = function () {
     return fetch(API, { method: 'POST', credentials: 'omit', referrerPolicy: 'no-referrer', body: JSON.stringify({ fn: fn, args: a }) })
       .then(function (r) { if (!r.ok) throw 0; return r.json(); })
@@ -192,7 +200,9 @@ function call(fn) {
         throw new Error('인터넷 연결 확인 후 다시 시도');
       });
   };
-  return go().then(function (r) { if (r && r.ok === false) throw new Error(r.message); return r; });
+  return go().then(function (r) {
+    if (left < 2 && fn === 'addWorker' && r.ok === false && /^이미 있는/.test(r.message)) return { ok: true };
+    if (r && r.ok === false) throw new Error(r.message); return r; });
 }
 function busy(t, n, max) {
   $('busy').hidden = !t; $('bt').textContent = t || '';
@@ -205,14 +215,32 @@ function show(v) { $('v4').hidden = v !== 'v4'; if (v !== 'v4') $('doc').textCon
 function chosen() { return S.files[0].length + S.files[1].length; }
 function stop() { if (!chosen()) return false; msg('선택한 사진을 먼저 올리거나 취소하세요'); return true; }
 
+var LD = function (t) { return el('p', 'ld', [el('i'), t || '불러오는 중']); };
+var KEEP = 30000; // 이 시간 안에 받은 명단은 다시 받지 않습니다.
+function store(k, v) { try { if (v === undefined) return localStorage.getItem(k) || ''; localStorage.setItem(k, v); } catch (e) { return ''; } }
+function firstDay() { var d = new Date(Date.now() + 324e5); d.setUTCDate(d.getUTCDate() - (d.getUTCDay() + 1) % 7); return d.toISOString().slice(0, 10); }
+
+/* 업체 목록은 기기에 저장해 바로 보여 주고, 최신 목록은 뒤에서 맞춥니다. 근로자 명단은 저장하지 않습니다. */
+function home(r) {
+  S.cos = r.companies; S.etc = r.others; S.weeks = r.weeks;
+  S.week = r.weeks.filter(function (w) { return S.week && w.id === S.week.id; })[0] || r.weeks[0];
+}
+function saveHome() { store('home', JSON.stringify({ companies: S.cos, others: S.etc, weeks: S.weeks })); }
 function start() {
+  var old = null, last = store('co');
+  try { old = JSON.parse(store('home')); } catch (e) {}
+  if (!old || !old.weeks || old.weeks[0].id !== firstDay()) old = null;
+  var open = function () { heads(); if (S.cos.concat(S.etc).indexOf(last) >= 0) pick(last); else names([]); };
+  paint(0); paint(1);
+  if (old) { home(old); open(); }
   call('getHome').then(function (r) {
-    S.cos = r.companies; S.etc = r.others; S.weeks = r.weeks; S.week = r.weeks[0];
-    var last = ''; try { last = localStorage.getItem('co') || ''; } catch (e) {}
-    heads(); names([]); paint(0); paint(1);
-    if (S.cos.concat(S.etc).indexOf(last) >= 0) return pick(last);
-    busy();
-  }).catch(err);
+    var same = old && JSON.stringify([r.companies, r.others, r.weeks]) === JSON.stringify([S.cos, S.etc, S.weeks]);
+    if (same) return;
+    home(r); saveHome();
+    if (!old) return open();
+    heads();
+    if (S.co && S.cos.concat(S.etc).indexOf(S.co) < 0) { S.co = ''; S.w = null; S.files = [[], []]; heads(); names([]); }
+  }).catch(function (e) { if (!old) { $('cos').textContent = ''; err(e); } });
 }
 function heads() {
   $('cos').textContent = '';
@@ -229,25 +257,56 @@ function heads() {
 }
 function pick(c) {
   msg(); S.co = c; S.w = null; $('etc').hidden = true; show(); heads();
-  try { localStorage.setItem('co', c); } catch (e) {}
+  store('co', c);
   return list();
 }
 $('etcOk').onclick = function () {
   var n = $('etcName').value.replace(/\s+/g, ' ').trim();
   if (!n) { $('etcName').focus(); return; }
   if (S.cos.concat(S.etc).indexOf(n) >= 0) { $('etcName').value = ''; return pick(n); }
-  msg(); busy('추가 중');
-  call('addCompany', n).then(function () { S.etc.push(n); $('etcName').value = ''; return pick(n); }).catch(err);
+  msg();
+  wait(this, call('addCompany', n)).then(function () {
+    S.etc.push(n); saveHome(); $('etcName').value = '';
+    if (chosen()) return heads();
+    pick(n);
+  }).catch(err);
 };
 
-function list(done) {
-  var co = S.co, wk = S.week;
-  busy('불러오는 중');
-  return call('getList', co, wk.id).then(function (r) {
-    if (co !== S.co || wk !== S.week) return;
-    names(r.workers); busy();
-    if (done) { $('okm').textContent = done; $('okm').hidden = false; $('okm').scrollIntoView(); }
-  }).catch(err);
+/* 기다리는 동안 누른 버튼에만 표시합니다. */
+function wait(b, p) {
+  b.disabled = true; b.classList.add('w');
+  var end = function () { b.disabled = false; b.classList.remove('w'); };
+  return p.then(function (r) { end(); return r; }, function (e) { end(); throw e; });
+}
+function put(co, fn) { var L = S.L[co]; if (L) Object.keys(L.by).forEach(function (k) { L.by[k] = fn(L.by[k], k); }); }
+function draw() { names(S.L[S.co].by[S.week.id] || []); }
+
+/* 받아 둔 명단이 있으면 바로 보여 주고, 최신 내용은 뒤에서 맞춥니다. */
+function list(force) {
+  var co = S.co, L = S.L[co], had = !!L;
+  $('ref').hidden = true;
+  if (had) draw();
+  else {
+    names([]); $('names').textContent = ''; $('names').append(LD()); $('addBox').hidden = true;
+  }
+  if (had && !force && Date.now() - L.at < KEEP) return;
+  var no = ++S.no; $('ref').hidden = !had;
+  call('getLists', co).then(function (r) {
+    if (no !== S.no) return;
+    var was = had && JSON.stringify(S.L[co].by) === JSON.stringify(r.lists);
+    S.L[co] = { at: Date.now(), by: r.lists }; $('ref').hidden = true;
+    if (was) return;
+    var typing = !$('addBox').hidden && had;
+    draw();
+    if (typing) { $('addBox').hidden = false; $('addBtn').hidden = true; }
+  }).catch(function (e) {
+    if (no !== S.no) return;
+    $('ref').hidden = true;
+    if (had) { S.L[co].at = 0; return; }
+    $('names').textContent = '';
+    var b = el('button', 'dash', '다시 불러오기'); b.onclick = function () { msg(); list(); }; $('names').append(b);
+    err(e);
+  });
 }
 function names(W) {
   $('names').textContent = '';
@@ -267,8 +326,13 @@ function names(W) {
 $('addBtn').onclick = function () { $('addBox').hidden = false; $('addBtn').hidden = true; $('nm').focus(); };
 $('addOk').onclick = function () {
   if (!$('nm').value.trim()) { $('nm').focus(); return; }
-  msg(); busy('추가 중');
-  call('addWorker', S.co, $('nm').value, $('jb').value).then(function () { $('nm').value = $('jb').value = ''; return list(); }).catch(err);
+  var co = S.co, n = $('nm').value.replace(/\s+/g, ' ').trim().slice(0, 30), j = $('jb').value.trim().slice(0, 20);
+  msg();
+  wait(this, call('addWorker', co, n, j)).then(function () {
+    $('nm').value = $('jb').value = '';
+    put(co, function (W) { return W.concat({ name: n, job: j, photo: 0, slip: 0 }).sort(function (a, b) { return a.name < b.name ? -1 : 1; }); });
+    if (co === S.co) list(true);
+  }).catch(err);
 };
 
 function paint(i) {
@@ -289,8 +353,12 @@ $('clr').onclick = function () { msg(); S.files = [[], []]; paint(0); paint(1); 
 $('hide').onclick = function () {
   var b = this, ask = '한 번 더 누르면 제외', t = '명단에서 제외';
   if (b.textContent !== ask) { b.textContent = ask; setTimeout(function () { b.textContent = t; }, 4000); return; }
-  b.textContent = t; msg(); busy('처리 중');
-  call('hideWorker', S.co, S.w.name).then(function () { return list(); }).catch(err);
+  b.textContent = t; msg();
+  var co = S.co, n = S.w.name;
+  wait(b, call('hideWorker', co, n)).then(function () {
+    put(co, function (W) { return W.filter(function (w) { return w.name !== n; }); });
+    if (co === S.co) list(true);
+  }).catch(err);
 };
 [0, 1].forEach(function (i) {
   $('n' + i).onclick = function () {
@@ -342,20 +410,30 @@ function pool(jobs, n, run) {
 }
 $('send').onclick = function () {
   msg();
-  var w = S.w, jobs = [], done = 0, bad = [];
+  var w = S.w, co = S.co, wk = S.week, jobs = [], done = 0, bad = [];
   [0, 1].forEach(function (k) { S.files[k].forEach(function (f) { jobs.push({ f: f, k: k }); }); });
   var t = '올리는 중 · 화면을 끄지 마세요';
   busy(t, 0, jobs.length);
   pool(jobs, 3, function (j) {
     return j.f.arrayBuffer().then(function (buf) {
       return shrink(j.f, j.k ? 2200 : 900).then(function (d) {
-        return call('upload', { company: S.co, name: w.name, week: S.week.id, kind: KINDS[j.k], takenAt: takenAt(buf), data: d });
+        return call('upload', { company: co, name: w.name, week: wk.id, kind: KINDS[j.k], takenAt: takenAt(buf), data: d });
+      }).then(function (r) {
+        if (r.same) return;
+        put(co, function (W, k) { return k !== wk.id ? W : W.map(function (x) {
+          return x.name !== w.name ? x : { name: x.name, job: x.job, photo: x.photo + (j.k ? 0 : 1), slip: x.slip + (j.k ? 1 : 0) };
+        }); });
       });
     }).catch(function (e) { bad.push([j, e.message]); }).then(function () { busy(t, ++done, jobs.length); });
   }).then(function () {
     S.files = [[], []];
-    if (!bad.length) { S.w = null; return list(w.name + ' ' + jobs.length + '장 제출 완료'); }
-    busy(); bad.forEach(function (b) { S.files[b[0].k].push(b[0].f); });
+    busy();
+    if (!bad.length) {
+      S.w = null; list(true);
+      $('okm').textContent = w.name + ' ' + jobs.length + '장 제출 완료'; $('okm').hidden = false; $('okm').scrollIntoView();
+      return;
+    }
+    list(true); bad.forEach(function (b) { S.files[b[0].k].push(b[0].f); });
     paint(0); paint(1); $('send').textContent = bad.length + '장 다시 올리기';
     msg(bad.length + '장 실패 · ' + bad[0][1]);
   });
@@ -377,7 +455,7 @@ function days(w, id, img) {
   var rows = [];
   for (var i = 0; i < 7; i++) {
     var d = ymd(id, i), P = w.photo.filter(function (f) { return f.taken.slice(0, 10) === d; }), R = w.read.filter(function (x) { return x.day === d; });
-    if (i > 4 && !P.length && !R.length) continue;
+    if (i === 1 && !P.length && !R.length) continue; // 일요일은 기록이 있을 때만
     var cell = function (am) {
       var side = function (t) { return (Number(t.slice(0, 2)) < 12) === am; };
       var p = P.filter(function (f) { return side(f.taken.slice(11)); }), r = R.filter(function (x) { return side(x.time); });
@@ -385,7 +463,7 @@ function days(w, id, img) {
         : el('div', 'pen', p.length ? ['혈압       /', el('br'), '맥박'] : '기록 없음');
       return el('td', '', el('div', 'c', [el('div', 'im', p.map(img)), el('div', '', v)]));
     };
-    rows.push(el('tr', '', [el('th', '', [Number(d.slice(5, 7)) + '/' + Number(d.slice(8)), el('br'), '(' + '월화수목금토일'[i] + ')']), cell(true), cell(false)]));
+    rows.push(el('tr', '', [el('th', '', [Number(d.slice(5, 7)) + '/' + Number(d.slice(8)), el('br'), '(' + '토일월화수목금'[i] + ')']), cell(true), cell(false)]));
   }
   return el('table', 'day', [row('th', ['날짜', '오전', '오후'])].concat(rows));
 }
