@@ -117,7 +117,6 @@ tr{break-inside:avoid}
 .keep{break-inside:avoid}
 .g{display:grid;gap:2mm}
 .g5{grid-template-columns:repeat(5,1fr)}
-.g2{grid-template-columns:repeat(2,1fr)}
 figure{margin:0;border:1px solid #999;padding:1mm;text-align:center;font-size:9pt}
 figure img{display:block;width:100%;object-fit:contain}
 .g5 img{height:30mm}
@@ -129,8 +128,11 @@ figure img{display:block;width:100%;object-fit:contain}
 .c b{font-size:13pt}
 .c small{font-size:8.5pt;color:#333}
 .pen{color:#777}
-.g2 img{height:86mm}
-.g1 img{height:86mm}
+.g12{grid-template-columns:repeat(6,minmax(0,1fr));gap:1.5mm}
+.g12 figure{height:43mm;padding:.7mm;display:flex;align-items:center;justify-content:center;break-inside:avoid}
+.g12 .pi{position:relative;display:block;line-height:0}
+.g12 img{width:auto;height:auto;max-width:100%;max-height:41mm}
+.g12 .pi b{position:absolute;left:0;right:0;bottom:0;padding:.8mm 0;background:rgba(0,0,0,.72);color:#fff;font-size:8pt;line-height:1.2;white-space:nowrap}
 .no{font-size:9pt;color:#444;margin:2mm 0 0;display:flex;justify-content:space-between}
 @media screen{#doc{background:#fff}#doc:empty{display:none}#doc section{padding:12mm;border-bottom:12px solid #eaeef1}main.p+#doc{margin-top:-90px;margin-bottom:110px;padding:0}}
 @media screen and (max-width:760px){#doc{display:none}}
@@ -546,7 +548,7 @@ function days(w, id, img) {
     var cell = function (am) {
       var side = function (t) { return (Number(t.slice(0, 2)) < 12) === am; };
       var p = P.filter(function (f) { return side(f.taken.slice(11)); }), r = R.filter(function (x) { return side(x.time); });
-      var v = r.length ? r.map(function (x) { return el('div', '', [el('b', '', x.high + '/' + x.low), el('br'), '맥박 ' + (x.pulse || '-'), el('br'), el('small', '', x.by === '촬영' ? '촬영 시각 ' + x.time : x.by === '입력' ? '업체 입력 ' + (am ? '오전' : '오후') : '용지 일시 ' + x.time)]); })
+      var v = r.length ? r.map(function (x) { return el('div', '', [el('b', '', x.high + '/' + x.low), el('br'), '맥박 ' + (x.pulse || '-')].concat(x.by === '입력' ? [] : [el('br'), el('small', '', (x.by === '촬영' ? '촬영 시각 ' : '용지 일시 ') + x.time)])); })
         : el('div', 'pen', p.length ? ['혈압       /', el('br'), '맥박'] : '기록 없음');
       return el('td', '', el('div', 'c', [el('div', 'im', p.map(img)), el('div', '', v)]));
     };
@@ -576,13 +578,18 @@ $('toPrint').onclick = function () {
       el('table', '', [el('thead', '', row('th', ['번호', '성명', '공종', '측정 사진', '혈압 용지', '최고 혈압', '확인할 점'])), body]),
       el('div', 'keep', [el('h3', '', '보건관리자 의견 및 후속조치'), el('div', 'box'), foot('표지')])]));
     var fig = function (f) { var m = new Image(); m.alt = ''; slots.push([f.id, m]); return el('figure', '', [m, cap(f.taken)]); };
-    var figS = function (f) { var m = new Image(); m.alt = ''; slots.push([f.id, m]); return el('figure', '', m); };
+    // 혈압 용지 12칸(6칸 2줄): 잰 순서대로 빈칸 없이. 혈압계 화면 사진에는 날짜와 오전/오후를 사진 안에 적습니다.
+    var figS = function (f) {
+      var m = new Image(); m.alt = ''; slots.push([f.id, m]);
+      return el('figure', '', el('span', 'pi', f.scr && f.taken ? [m, el('b', '', dayName(f.taken.slice(0, 10)) + (Number(f.taken.slice(11, 13)) < 12 ? ' 오전' : ' 오후'))] : m));
+    };
+    var when1 = function (f) { return f.at || f.taken || '9'; };
     sent.forEach(function (w, i) {
       var s = el('section', '', [el('h2', '', '근로자별 혈압 기록지'), pairs([['성명', w.name], ['업체명', co], ['공종', w.job]])]);
       s.append(days(w, wk.id, function (f) { var m = new Image(); m.alt = ''; slots.push([f.id, m]); return m; }));
       var no = w.photo.filter(function (f) { return !inWeek(f.taken, wk.id); });
       if (no.length) s.append(el('h3', '', '촬영일시 미확인 사진'), el('div', 'g g5', no.map(fig)));
-      s.append(el('h3', '', '혈압 용지'), w.slip.length ? el('div', w.slip.length > 1 ? 'g g2' : 'g g1', w.slip.map(figS)) : '미제출');
+      s.append(el('h3', '', '혈압 용지'), w.slip.length ? el('div', 'g g12', w.slip.slice().sort(function (a, b) { return when1(a) < when1(b) ? -1 : when1(a) > when1(b) ? 1 : 0; }).map(figS)) : '미제출');
       s.append(foot('붙임 ' + (i + 1) + '/' + sent.length)); $('doc').append(s);
     });
     var packs = [], done = 0;
