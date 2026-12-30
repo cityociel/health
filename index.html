@@ -583,13 +583,14 @@ $('toPrint').onclick = function () {
       var m = new Image(); m.alt = ''; slots.push([f.id, m]);
       return el('figure', '', el('span', 'pi', f.scr && f.taken ? [m, el('b', '', dayName(f.taken.slice(0, 10)) + (Number(f.taken.slice(11, 13)) < 12 ? ' 오전' : ' 오후'))] : m));
     };
+    var blank = function (n) { var a = []; for (var k = Math.max(12, Math.ceil(n / 6) * 6) - n; k > 0; k--) a.push(el('figure')); return a; }; // 남는 칸도 테두리를 그려 항상 2줄
     var when1 = function (f) { return f.at || f.taken || '9'; };
     sent.forEach(function (w, i) {
       var s = el('section', '', [el('h2', '', '근로자별 혈압 기록지'), pairs([['성명', w.name], ['업체명', co], ['공종', w.job]])]);
       s.append(days(w, wk.id, function (f) { var m = new Image(); m.alt = ''; slots.push([f.id, m]); return m; }));
       var no = w.photo.filter(function (f) { return !inWeek(f.taken, wk.id); });
       if (no.length) s.append(el('h3', '', '촬영일시 미확인 사진'), el('div', 'g g5', no.map(fig)));
-      s.append(el('h3', '', '혈압 용지'), w.slip.length ? el('div', 'g g12', w.slip.slice().sort(function (a, b) { return when1(a) < when1(b) ? -1 : when1(a) > when1(b) ? 1 : 0; }).map(figS)) : '미제출');
+      s.append(el('h3', '', '혈압 용지'), w.slip.length ? el('div', 'g g12', w.slip.slice().sort(function (a, b) { return when1(a) < when1(b) ? -1 : when1(a) > when1(b) ? 1 : 0; }).map(figS).concat(blank(w.slip.length))) : '미제출');
       s.append(foot('붙임 ' + (i + 1) + '/' + sent.length)); $('doc').append(s);
     });
     var packs = [], done = 0;
